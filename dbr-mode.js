@@ -14,7 +14,7 @@
     'use strict';
 
     var PLUGIN_NAME = 'aiostreams';
-    var PLUGIN_VERSION = '4.3.2';
+    var PLUGIN_VERSION = '4.3.3';
     var PLUGIN_TITLE = 'AIOStreams';
     var PLUGIN_LOGO = 'https://raw.githubusercontent.com/Viren070/AIOStreams/refs/heads/main/packages/frontend/public/logo.png';
 
@@ -1099,7 +1099,7 @@ function DbrAnime(movie, network, metadata) {
         });
     });
     var expected = alternatives.map(titleKey).filter(Boolean);
-    return [source.name, source.alternateName].some(function (name) {
+    return [source.name].concat(source.alternateName || []).some(function (name) {
       var key = titleKey(name);
       return expected.some(function (base) {
         return key === base || (base.length >= 4 && key.indexOf(base) === 0);
@@ -1205,7 +1205,6 @@ function DbrAnime(movie, network, metadata) {
         if (
           /^\/anime\/[a-z0-9-]+-\d+$/.test(link.href || "") &&
           link.title &&
-          relatedTitle({ name: link.title }, movie) &&
           paths.indexOf(link.href) < 0
         )
           paths.push(link.href);
@@ -2340,7 +2339,7 @@ function DebridComponent(object) {
         var source = provider();
         if (!source) { loading(); return; }
         if (source.state === 'loading' || source.state === 'queued') { loading(); return; }
-        if (source.error) empty(source.error.indexOf('anime:') === 0 ? 'Anime 4.3.2 · ' + source.error.slice(6).split(':').join(' · ') : errors[source.error] || t('Источник недоступен'), function () { fetchProvider(source); });
+        if (source.error) empty(source.error.indexOf('anime:') === 0 ? 'Anime 4.3.3 · ' + source.error.slice(6).split(':').join(' · ') : errors[source.error] || t('Источник недоступен'), function () { fetchProvider(source); });
         else if (!source.rows.length) empty(t('В ') + source.name + t(' потоков нет. Выберите другой источник слева.'), function () { fetchProvider(source); });
         else if (!filtered().length) {
             empty(t('Потоки найдены, но не подходят под выбранные фильтры.'));
